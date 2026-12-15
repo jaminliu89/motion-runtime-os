@@ -1,0 +1,297 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "web-story-ir.schema.json",
+  "title": "WebStoryIR",
+  "description": "Scroll-progress-driven web narrative contract, separate from time-based MotionIR.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "canvas",
+    "scenes",
+    "assets",
+    "accessibility"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "canvas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "design_width",
+        "design_height",
+        "breakpoints"
+      ],
+      "properties": {
+        "design_width": {
+          "type": "integer",
+          "minimum": 320
+        },
+        "design_height": {
+          "type": "integer",
+          "minimum": 480
+        },
+        "breakpoints": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mobile",
+            "tablet",
+            "desktop"
+          ],
+          "properties": {
+            "mobile": {
+              "type": "integer",
+              "minimum": 320
+            },
+            "tablet": {
+              "type": "integer",
+              "minimum": 600
+            },
+            "desktop": {
+              "type": "integer",
+              "minimum": 900
+            }
+          }
+        }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "narrative_role",
+          "scroll_range",
+          "layers",
+          "content"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "narrative_role": {
+            "type": "string"
+          },
+          "scroll_range": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "start",
+              "end"
+            ],
+            "properties": {
+              "start": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "end": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1
+              }
+            }
+          },
+          "stage": {
+            "type": "object",
+            "properties": {
+              "height_vh": {
+                "type": "number",
+                "minimum": 50,
+                "maximum": 500
+              },
+              "pin": {
+                "enum": [
+                  "native-sticky",
+                  "gsap",
+                  "none"
+                ]
+              },
+              "mobile_mode": {
+                "enum": [
+                  "recompose",
+                  "static",
+                  "native-scroll"
+                ]
+              }
+            }
+          },
+          "layers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "asset_ref",
+                "depth",
+                "alt"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "asset_ref": {
+                  "type": "string"
+                },
+                "depth": {
+                  "type": "integer"
+                },
+                "alt": {
+                  "type": "string"
+                },
+                "decorative": {
+                  "type": "boolean"
+                },
+                "crop": {
+                  "enum": [
+                    "cover",
+                    "contain",
+                    "art-directed",
+                    "reject"
+                  ]
+                },
+                "transform": {
+                  "type": "object",
+                  "properties": {
+                    "from": {
+                      "type": "object"
+                    },
+                    "to": {
+                      "type": "object"
+                    }
+                  }
+                },
+                "safe_area": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "content": {
+            "type": "object",
+            "required": [
+              "heading"
+            ],
+            "properties": {
+              "heading": {
+                "type": "string"
+              },
+              "body": {
+                "type": "string"
+              },
+              "cta": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              }
+            }
+          },
+          "transition": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "crossfade",
+                  "mask",
+                  "spatial",
+                  "cut",
+                  "none"
+                ]
+              },
+              "overlap": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "path",
+          "sha256",
+          "media_type",
+          "width",
+          "height",
+          "origin"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "media_type": {
+            "type": "string"
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "has_alpha": {
+            "type": "boolean"
+          },
+          "origin": {
+            "type": "object"
+          },
+          "transformations": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    "accessibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reduced_motion",
+        "semantic_content",
+        "keyboard_operable"
+      ],
+      "properties": {
+        "reduced_motion": {
+          "enum": [
+            "static-story",
+            "native-scroll",
+            "minimal-motion"
+          ]
+        },
+        "semantic_content": {
+          "type": "boolean"
+        },
+        "keyboard_operable": {
+          "type": "boolean"
+        },
+        "contrast_target": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

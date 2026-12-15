@@ -20,6 +20,15 @@ contracts:
   render_job: schemas/render-job.schema.json
   render_result: schemas/render-result.schema.json
   artifact_manifest: schemas/artifact-manifest.schema.json
+  web_story_ir: schemas/web-story-ir.schema.json
+workstreams:
+  web_story:
+    status: research_candidate
+    architecture: docs/WEB_STORY_RUNTIME_BENCHMARK.md
+    input_contract: schemas/web-story-ir.schema.json
+    output: static_html_css_js
+    verified: false
+    constraints: [separate_from_motion_ir, no_gemini_runtime_dependency, no_default_smooth_scroll, mobile_recomposition, reduced_motion_static_story]
 quality:
   gate: quality/MOTION_QUALITY_GATE.yaml
   golden_sample: quality/GOLDEN_SAMPLE_SPEC.yaml

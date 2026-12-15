@@ -23,8 +23,9 @@
     "provider:conformance": "node scripts/provider-conformance.mjs",
     "artifact:manifest": "node scripts/generate-artifact-manifest.mjs",
     "keyframes": "node scripts/derive-keyframes.mjs",
-    "qa:run": "npm run validate:ir && npm run qa:static && npm run qa:av-sync && npm run provider:conformance && npx tsc --noEmit",
-    "test": "npm run qa:run && npm run build"
+    "qa:run": "npm run validate:ir && npm run qa:static && npm run qa:av-sync && npm run provider:conformance && npx tsc --noEmit && npm run test:web-story-contract",
+    "test": "npm run qa:run && npm run build",
+    "test:web-story-contract": "node scripts/test-web-story-contract.mjs"
   },
   "dependencies": {
     "@remotion/cli": "4.0.516",

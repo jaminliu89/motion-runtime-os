@@ -16,14 +16,17 @@ MCP / CLI / Prompt Pack / Runtime Workflow
 Provider Router
   ├─ Remotion ✅ verified primary
   ├─ HyperFrames ✅ verified secondary
-  ├─ Three.js / HTML Motion (planned)
-  └─ Blender / Unreal (future adapters)
+  ├─ Time-based MotionIR → Remotion / HyperFrames → MP4 / Frames
+  └─ Scroll-based WebStoryIR → Web Story Provider (research) → Static HTML/CSS/JS
+       ├─ CSS scroll timelines (baseline)
+       ├─ GSAP ScrollTrigger (candidate)
+       └─ Motion useScroll (React-local candidate)
+
+Each output domain has its own QA contract; Web Story is not yet verified.
+
+RenderResult / WebArtifact → Media or Browser QA → Artifact Manifest
   ↓
-RenderResult → Media Probe → Artifact Manifest
-  ↓
-Golden Baseline / Visual Regression / Motion QA
-  ↓
-Provider Comparison / Semantic QA
+Golden Baseline / Visual Regression / Semantic QA
 ```
 
 ## 已验证的工程闭环

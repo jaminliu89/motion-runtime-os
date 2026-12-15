@@ -32,6 +32,16 @@ providers:
   html_motion:
     status: planned
     strengths: [lightweight, svg, css, browser]
+  web_story:
+    status: research_candidate
+    output: static_html_css_js
+    input_contract: schemas/web-story-ir.schema.json
+    runtime_adapter_path: pending
+    scroll_engines: [native_css, gsap_scrolltrigger, motion_use_scroll]
+    default_scroll_engine: native_css_when_sufficient
+    verified: false
+    evidence: none
+    note: Separate scroll-driven web narrative domain; do not route MotionIR or claim production readiness.
   threejs:
     status: planned
     strengths: [3d_webgl, camera, particles]
