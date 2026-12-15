@@ -106,6 +106,8 @@ DemoLab 把 Gemini SDK、Sharp 资产处理与 QA 对比度函数放进同一模
 
 ## 8. 官方资料
 
+- Gemini Nano Banana 3 transparent layers： https://docs.cloud.google.com/gemini/platform/models/capabilities/transparent-images
+- OpenAI GPT Image transparent backgrounds： https://developers.openai.com/api/docs/guides/image-generation
 - GSAP ScrollTrigger： https://gsap.com/docs/v3/Plugins/ScrollTrigger/
 - GSAP Standard License： https://gsap.com/standard-license
 - Motion useScroll： https://motion.dev/docs/react-use-scroll
