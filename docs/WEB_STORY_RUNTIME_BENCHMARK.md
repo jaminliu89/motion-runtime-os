@@ -24,6 +24,9 @@
 
 ### 选型原则
 
+GSAP 若进入对照实验，优先复用集团 SkillHub 已固定的官方维护者 Agent Skills：`skills/_upstream/greensock-gsap-skills/`（`greensock/gsap-skills` @ `aed9cfd3277740755f6bfc1155c7aa645403b760`，MIT）。其中 ScrollTrigger、Timeline、React cleanup 和 Performance 的基础知识不由 Motion Runtime OS 重复维护；本仓只维护 WebStoryIR、Provider contract、资产生命周期和 QA。官方 Skill 对 GSAP 的推荐倾向不等于集团选型结论。
+
+
 1. 先判断能否用原生 CSS / sticky 完成；不需要库就不加库。
 2. 需要多个场景 pin、scroll scrub、snap、精确时间线时，优先验证 GSAP ScrollTrigger。
 3. 已有 React 产品的 UI 反馈/手势使用 Motion，不要让 UI motion 与 Web Story 编排器争夺职责。
